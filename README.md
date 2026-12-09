@@ -88,6 +88,7 @@ The metal source files must include "f64.h":
 `#include "f64.h"`
 
 **Warning**: f64.h is setting the following compiler options, starting from the line with the #include statement:
+
 ```cpp
 #pragma METAL fp math_mode(safe) // safe IEEE floating point mode
 #pragma METAL fp contract(off)   // no FMA contraction
@@ -258,6 +259,30 @@ The comparison operators ==, != are only supporting c64 operands.
 * c64.real() - Return real part
 * c64.imaginary() - Return imag part
 
+### Floating point numbers with additional integer exponent
+
+This feature is experimental!
+
+A f64exp number consists of  a f64 number as mantissa and an int number as exponent. The metal source file must include "f64exp.h":
+
+```cpp
+#include "c64.h"
+```
+
+#### Constructors
+
+```cpp
+f64exp()
+f64exp(float)
+f64exp(f64, int)
+```
+
+#### Example
+
+```cpp
+f64exp x1 = f64exp(3.5);
+f64 x2 = x1.to_f64();
+```
 
 # Tests
 
