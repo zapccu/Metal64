@@ -286,14 +286,14 @@ The following operators are overloaded: +, -, \*, /, ==, <, >. Both operands mus
 | Column 1 | Column 2 |
 | --- | --- |
 | flt(floatexp x) |  Convert floatexp value to float |
-| f64(floatexp x) | Convert floatexp value to f64 |
+| flt64(floatexp x) | Convert floatexp value to f64 |
 | sqrt(floatexp x) | Square root |
 #### Example
 
 ```cpp
 floatexp x1 = floatexp(3.5);
 float x2 = flt(x1);
-f64 x3 = f64(x1);
+f64 x3 = flt64(x1);
 ```
 
 
@@ -322,7 +322,7 @@ The following operators are overloaded: +, -, \*, /, ==, <, >. Both operands mus
 
 ```cpp
 f64exp x1 = f64exp(3.5);
-f64 x2 = flt(x1);
+f64 x2 = flt64(x1);
 ```
 
 # Tests

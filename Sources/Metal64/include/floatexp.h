@@ -69,13 +69,13 @@ struct floatexp {
 };
 
 // Convert floatexp to float
-static inline flt(floatexp a) {
-    return a.to_float();
+static inline float flt(floatexp a) {
+    return a.toFloat();
 }
 
 // Convert floatexp to f64
-static inline f64(floatexp a) {
-    return f64(a.to_float());
+static inline f64 flt64(floatexp a) {
+    return f64(a.toFloat());
 }
 
 // Multiplication: (m1 * 2^e1) * (m2 * 2^e2) = (m1 * m2) * 2^(e1 + e2)

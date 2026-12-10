@@ -58,7 +58,7 @@ struct f64exp {
     }
 
     // Rückwandlung in f64 (bei extremem exp ggf. Unterlauf zu 0 oder Überlauf zu inf)
-    f64 to_f64() const {
+    f64 tof64() const {
         if (m.v.x == 0.0f) {
             return f64(0.0f);
         }
@@ -141,7 +141,7 @@ static bool operator == (f64exp lhs, f64exp rhs) {
 static bool operator < (f64exp lhs, f64exp rhs) {
     if (lhs == rhs) return false;
     if (isinf(lhs.m.v.x) || isinf(rhs.m.v.x)) {
-        return lhs.to_f64().v.x < rhs.to_f64().v.x;
+        return lhs.tof64().v.x < rhs.tof64().v.x;
     }
     if (lhs.m.v.x == 0.0f) return rhs.m.v.x > 0.0f;
     if (rhs.m.v.x == 0.0f) return lhs.m.v.x < 0.0f;
@@ -165,6 +165,11 @@ static bool operator < (f64exp lhs, f64exp rhs) {
 
 static inline bool operator > (f64exp lhs, f64exp rhs) {
     return rhs < lhs;
+}
+
+// Convert f64exp to f64
+static inline f64 flt64(f64exp x) {
+    return x.tof64();
 }
 
 static inline f64 f64SqrtNormalized(f64 s) {
