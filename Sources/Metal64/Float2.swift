@@ -42,19 +42,6 @@ extension SIMD2<Float32>: @retroactive ExpressibleByFloatLiteral {
         // number - hi would be inf - inf = NaN, so the low part is set to 0
         let lo = hi.isFinite ? Float32(number - Double(hi)) : 0.0   // Rest
         self.init(x: hi, y: lo)
-        
-        /*
-        var hi: Float32 = 0.0
-        var lo: Float32 = 0.0
-        
-        if number != 0.0 {
-            let splitter = Double((1 << 29) + 1)
-            let t = number * splitter
-            hi = Float32(t - (t - number))
-            lo = Float32(number - Double(hi))
-        }
-        self.init(x: hi, y: lo)
-        */
     }
     
     /// Convert Float to Float2

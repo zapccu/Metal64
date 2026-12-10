@@ -259,14 +259,52 @@ The comparison operators ==, != are only supporting c64 operands.
 * c64.real() - Return real part
 * c64.imaginary() - Return imag part
 
-### Floating point numbers with additional integer exponent
+### 32 bit floating point numbers with additional integer exponent
+
+This feature is experimental!
+
+A floatexp number consists of a 32 bit float number as mantissa and a 32 bit int number as exponent. The metal source file must include "floatexp.h":
+
+```cpp
+#include "floatexp.h"
+```
+
+#### Constructors
+
+```cpp
+floatexp()
+floatexp(float)
+floatexp(float, int)
+```
+
+#### Overloaded operators
+
+The following operators are overloaded: +, -, \*, /, ==, <, >. Both operands must be of type floatexp.
+
+#### Functions
+
+| Column 1 | Column 2 |
+| --- | --- |
+| flt(floatexp x) |  Convert floatexp value to float |
+| f64(floatexp x) | Convert floatexp value to f64 |
+| sqrt(floatexp x) | Square root |
+#### Example
+
+```cpp
+floatexp x1 = floatexp(3.5);
+float x2 = flt(x1);
+f64 x3 = f64(x1);
+```
+
+
+### 64 bit floating point numbers with additional integer exponent
 
 This feature is experimental!
 
 A f64exp number consists of  a f64 number as mantissa and an int number as exponent. The metal source file must include "f64exp.h":
 
 ```cpp
-#include "c64.h"
+#include "f64exp.h"
 ```
 
 #### Constructors
@@ -277,11 +315,14 @@ f64exp(float)
 f64exp(f64, int)
 ```
 
+#### Overloaded operators
+
+The following operators are overloaded: +, -, \*, /, ==, <, >. Both operands must be of type f64exp.
 #### Example
 
 ```cpp
 f64exp x1 = f64exp(3.5);
-f64 x2 = x1.to_f64();
+f64 x2 = flt(x1);
 ```
 
 # Tests

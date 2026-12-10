@@ -8,8 +8,7 @@
 #ifndef __F64EXP_H
 #define __F64EXP_H
 
-#include <metal_stdlib>
-
+#include "f64.h"
 
 #pragma once
 #include "f64pragma.h"
@@ -166,6 +165,49 @@ static bool operator < (f64exp lhs, f64exp rhs) {
 
 static inline bool operator > (f64exp lhs, f64exp rhs) {
     return rhs < lhs;
+}
+
+static inline f64 f64SqrtNormalized(f64 s) {
+    // Startwert aus float-Schätzung (~24 Bit)
+    f64 y = f64(sqrt(s.v.x));
+    if (y.v.x == 0.0f) {
+        return f64(0.0f);
+    }
+
+    // Zwei Newton-Raphson-Schritte reichen für ~106 Bit (Double-Double)
+    // y = 0.5 * (y + s / y)
+    y = f64(0.5f) * (y + (s / y));
+    y = f64(0.5f) * (y + (s / y));
+    return y;
+}
+
+static f64exp sqrt(f64exp x) {
+    if (!isfinite(x.m.v.x) || x.m.v.x == 0.0f) {
+        return f64exp(f64(0.0f), 0);
+    }
+    if (x.m.v.x < 0.0f) {
+        return f64exp(f64(NAN), 0);
+    }
+
+    x.normalize();
+
+    int e = x.exp;
+    f64 m = x.m;
+    int half_exp;
+
+    if ((e & 1) != 0) {
+        // Ungerader Exponent: m * 2^e = (2 * m) * 2^(e - 1)
+        f64 two_m;
+        two_m.v = ldexp(m.v, 1);
+        m = two_m;
+        half_exp = (e - 1) >> 1;
+    } else {
+        // Gerader Exponent
+        half_exp = e >> 1;
+    }
+
+    f64 root_m = f64SqrtNormalized(m);
+    return f64exp(root_m, half_exp);
 }
 
 
