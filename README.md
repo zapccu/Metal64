@@ -174,6 +174,7 @@ Maximum errors measured with the CPU tests (f64 has ~48 bit, i.e. ~3.6e-15 relat
 * isZero(f64 x) - Check if value is zero
 * notZero(f64 x) - Check if value is not zero
 * sign(f64 x) - Return sign of value: -1, 0, 1
+- isnan(f64 x) - Check if value is NaN
 
 #### Constants
 
@@ -189,6 +190,7 @@ Maximum errors measured with the CPU tests (f64 has ~48 bit, i.e. ~3.6e-15 relat
 | F64_E      | e          |
 | F64_1_E    | 1 / e      |
 | F64_1_3    | 1 / 3      |
+| F64\_NAN |  NAN|
 
 
 ### 64 bit complex floating point numbers
@@ -256,6 +258,7 @@ The comparison operators ==, != are only supporting c64 operands.
 
 * isZero(c64) - Check if value is zero
 * notZero(c64) - Check if value is not zero
+- isnan(c64) - Check if value is NAN
 * c64.real() - Return real part
 * c64.imaginary() - Return imag part
 

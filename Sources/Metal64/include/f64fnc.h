@@ -48,6 +48,8 @@ using namespace metal;
 #define F2_1_E    float2(0.36787945,  -9.149755e-09)   // 1 / E
 #define F2_1_3    float2(0.33333334,  -9.934108e-09)   // 1 / 3
 
+#define F2_NAN    float2(NAN, NAN)
+
 static constant float2 F2_1_5    = float2(0.2,         -2.9802323e-09);  // 1 / 5
 static constant float2 F2_1_7    = float2(0.14285715,  -6.386212e-09);   // 1 / 7
 static constant float2 F2_1_9    = float2(0.11111111,  -8.278423e-10);   // 1 / 9

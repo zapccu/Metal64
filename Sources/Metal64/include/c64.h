@@ -207,7 +207,10 @@ static inline f64 arg(c64 a) {
     return f64(atan2_f64(a.v.zw, a.v.xy));
 }
 
-
+// Check if NAN
+static inline bool isnan(c64 a) {
+    return any(isnan(a.v));
+}
 
 
 #endif

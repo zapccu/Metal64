@@ -127,6 +127,7 @@ static constant f64 F64_1_LOG2 = f64(F2_1_LOG2); // 1 / LOG(2)
 static constant f64 F64_E      = f64(F2_E);      // E
 static constant f64 F64_1_E    = f64(F2_1_E);    // 1 / E
 static constant f64 F64_1_3    = f64(F2_1_3);    // 1 / 3
+static constant f64 F64_NAN    = f64(F2_NAN);    // NaN
 
 //
 // Functions
@@ -317,16 +318,28 @@ static inline bool operator >= (f64 a, f64 b) {
     return ge(a.v, b.v);
 }
 
+//
+// Checks
+//
+
+// Check if zero
 static inline bool isZero(f64 a) {
     return all(a.v == 0.0);
 }
 
+// Check if not zero
 static inline bool notZero(f64 a) {
     return any(a.v != 0.0);
 }
 
+// Check sign
 static inline int sign(f64 a) {
     return sign_f64(a.v);
+}
+
+// Check if NAN
+static inline bool isnan(f64 a) {
+    return any(isnan(a.v));
 }
 
 #endif
